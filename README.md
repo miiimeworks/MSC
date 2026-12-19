@@ -153,7 +153,7 @@ MIIIMESnapshotCreator/
   ├─ MIIIMESnapshotCreator.ini      # Configuration file (optional) / 설정 파일 (선택)
   ├─ MIIIMESnapshotCreator.log      # Runtime log / 로그 파일 (LogLevel 1~4 일 때 생성)
   └─ App/
-      └─ ffmpeg/                      # ffmpeg.exe / 프로그램 폴더
+      └─ ffmpeg/                    # ffmpeg.exe / 프로그램 폴더
 ```
 
 ---
