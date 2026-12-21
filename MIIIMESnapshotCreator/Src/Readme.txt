@@ -4,9 +4,11 @@
 
 A tool that creates a snapshot contact sheet (JPG / PNG) from movie files.
 It splits the movie length evenly into a Columns x Rows grid and captures each cell with ffmpeg.
+Suitable for short video clips of 10 seconds or less (10 seconds or less).
 
-동영상으로 스냅샷 시트(JPG / PNG)를 만드는 도구입니다.
+동영상으로 스냅샷 시트(JPG / PNG)를 만드는 도구입니다. 
 영상 길이를 가로 x 세로 칸으로 균등 분할하여 ffmpeg로 각 칸을 추출합니다.
+10초 이하의 짧은 영상 클립에 적합합니다 (ComfyUI AI 영상 테스트 등).
 
 ========================================================================
 [Features]
@@ -16,13 +18,15 @@ It splits the movie length evenly into a Columns x Rows grid and captures each c
    - Splits the movie length evenly by Columns x Rows and builds one sheet.
    - Saves as JPG, PNG, or both from a single run.
    - Sets the sheet width, background color, and whether the first snapshot is the first frame.
-   - Header, info text, and timestamps are not supported.
+   - Optional timestamp on each cell (00:00:01.25; font, size, color, alignment, shadow / outline).
+   - Header and info text are not supported.
 
   [스냅샷 시트]
    - 영상 길이를 가로 x 세로 칸으로 균등 분할하여 시트 1장을 생성함.
    - JPG, PNG, 또는 한 번의 실행으로 둘 다 저장 가능.
    - 시트 너비, 배경색, 첫 그림을 첫 프레임으로 할지 설정 가능.
-   - 헤더, 정보 글자, 타임스탬프는 지원하지 않음.
+   - 칸마다 타임스탬프(00:00:01.25) 표시 선택 가능 (글꼴, 크기, 색상, 정렬, 그림자 / 테두리).
+   - 헤더, 정보 글자는 지원하지 않음.
 
 2. Batch Processing
    - Drag and drop multiple movies, or use [Add Files], to process them in order.
@@ -75,6 +79,8 @@ Command-line arguments / 실행 인수
    Place the optional .ini in the same directory as the executable.
    If the .ini is missing, default values are used.
    .ini는 실행 파일과 동일한 디렉토리에 배치. .ini 가 없으면 기본값으로 동작.
+   If the .ini is missing and App/RawDat/MIIIMESnapshotCreator.ini exists, it is copied and used.
+   .ini 가 없고 App/RawDat/ 에 같은 이름의 .ini 가 있으면 복사해서 사용.
 
 3. Key INI Options (MIIIMESnapshotCreator.ini)
 
@@ -92,10 +98,12 @@ Command-line arguments / 실행 인수
 
    [Layout]
    Columns    : Number of columns (1-20). Default: 4
-   Rows       : Number of rows (1-100). Default: 4
+   Rows       : Number of rows (1-100). Default: 1
    Width      : Total sheet width in pixels. Default: 3000
    FirstFrame : 1 = first snapshot is the first frame (0 sec). Default: 0
    BgColor    : Background color RRGGBB. Empty = 000000. Default: (empty)
+   TimeStamp  : font.ttf|size|color|align(l/c/r)|effect(s/o). Empty = off. Default: (empty)
+                e.g. consola.ttf|28|FFFFFF|r|s
 
    [Advanced]
    LogRotationSize : Maximum log size in bytes. Rotates to .log.old when exceeded. Default: 5242880
@@ -110,7 +118,8 @@ Command-line arguments / 실행 인수
       ├─ MIIIMESnapshotCreator.ini      # Configuration file (optional) / 설정 파일 (선택)
       ├─ MIIIMESnapshotCreator.log      # Runtime log / 로그 파일 (LogLevel 1~4 일 때 생성)
       └─ App/
-          └─ ffmpeg/                      # ffmpeg.exe / 프로그램 폴더
+          ├─ ffmpeg/                    # ffmpeg.exe / 프로그램 폴더
+          └─ RawDat/                    # Backup .ini (optional) / 원본 설정 파일 (선택)
 
 ______________________________________________________________________________________________________________________
 
@@ -129,4 +138,4 @@ This is a private project. No technical support is provided.
 Developer	: MIIIME 
 Website		: https://www.miiime.com 
 GitHub		: @miiimeworks 
-Update		: 2026.12.20
+Update		: 2026.12.21

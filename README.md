@@ -11,10 +11,12 @@ MIIIMESnapshotCreator · 미메스냅샷크리에이터 · ミメスナップシ
 <br>
 
 A tool that creates a snapshot contact sheet (JPG / PNG) from movie files.  
-It splits the movie length evenly into a Columns x Rows grid and captures each cell with ffmpeg. 
+It splits the movie length evenly into a Columns x Rows grid and captures each cell with ffmpeg.  
+Suitable for short video clips of 10 seconds or less (10 seconds or less).  
 
 동영상으로 스냅샷 시트(JPG / PNG)를 만드는 도구입니다.  
 영상 길이를 가로 x 세로 칸으로 균등 분할하여 ffmpeg로 각 칸을 추출합니다.  
+10초 이하의 짧은 영상 클립에 적합합니다 (ComfyUI AI 영상 테스트 등).  
 
 <br>
 <img width="332" height="239" alt="001" src="https://github.com/miiimeworks/MSC/blob/main/Preview/001.png?raw=true" style="margin-top: 20px; margin-bottom: 20px;">  
@@ -29,14 +31,16 @@ It splits the movie length evenly into a Columns x Rows grid and captures each c
 - Splits the movie length evenly by Columns x Rows and builds one sheet.  
 - Saves as JPG, PNG, or both from a single run.  
 - Sets the sheet width, background color, and whether the first snapshot is the first frame.  
-- Header, info text, and timestamps are not supported.  
+- Optional timestamp on each cell (00:00:01.25; font, size, color, alignment, shadow / outline).  
+- Header and info text are not supported.  
 
 **[스냅샷 시트]**
 
 - 영상 길이를 가로 x 세로 칸으로 균등 분할하여 시트 1장을 생성함.
 - JPG, PNG, 또는 한 번의 실행으로 둘 다 저장 가능.
 - 시트 너비, 배경색, 첫 그림을 첫 프레임으로 할지 설정 가능.
-- 헤더, 정보 글자, 타임스탬프는 지원하지 않음.
+- 칸마다 타임스탬프(00:00:01.25) 표시 선택 가능 (글꼴, 크기, 색상, 정렬, 그림자 / 테두리).
+- 헤더, 정보 글자는 지원하지 않음.
 
 ### Batch Processing
 
@@ -91,6 +95,9 @@ Snapshot times (length D, N cells): `FirstFrame=0` → `(k + 0.5) x D / N`, `Fir
 Place the optional `.ini` in the same directory as the executable. If it is missing, default values are used.  
 `.ini` 는 실행 파일과 같은 폴더에 둠. 없으면 기본값으로 동작.
 
+If it is missing and `App/RawDat/MIIIMESnapshotCreator.ini` exists, that file is copied and used.  
+`.ini` 가 없고 `App/RawDat/` 에 같은 이름의 파일이 있으면 복사해서 사용.
+
 ### Setup
 
 - Download **[ffmpeg]** and place `ffmpeg.exe` in the `App/ffmpeg/` path. (`ffprobe` is not needed)  
@@ -125,12 +132,14 @@ Place the optional `.ini` in the same directory as the executable. If it is miss
 | Key          | Type   | Default | Description                                                   |
 | ------------ | ------ | ------- | ------------------------------------------------------------- |
 | `Columns`    | Int    | `4`     | Number of columns (1–20)                                      |
-| `Rows`       | Int    | `4`     | Number of rows (1–100)                                        |
+| `Rows`       | Int    | `1`     | Number of rows (1–100)                                        |
 | `Width`      | Int    | `3000`  | Total sheet width in pixels                                   |
 | `FirstFrame` | Int    | `0`     | `1` = first snapshot is the first frame (0 sec)               |
 | `BgColor`    | String | ``      | Background color `RRGGBB`. Empty = `000000`                   |
+| `TimeStamp`  | String | ``      | `font\|size\|color\|l/c/r\|s/o`. Empty = off              |
 
-> `Columns` x `Rows` = 스냅샷 개수. `BgColor` 는 영상 끝에서 프레임이 모자라 비는 칸에만 보임.
+> `Columns` x `Rows` = 스냅샷 개수. `BgColor` 는 영상 끝에서 프레임이 모자라 비는 칸에만 보임.  
+> `TimeStamp` : `글꼴파일|크기|색상|정렬|효과`. 비우면 끔. 정렬 l/c/r, 효과 s=그림자 / o=테두리. 예) `consola.ttf|28|FFFFFF|r|s`
 
 ### [Advanced]
 
@@ -153,14 +162,15 @@ MIIIMESnapshotCreator/
   ├─ MIIIMESnapshotCreator.ini      # Configuration file (optional) / 설정 파일 (선택)
   ├─ MIIIMESnapshotCreator.log      # Runtime log / 로그 파일 (LogLevel 1~4 일 때 생성)
   └─ App/
-      └─ ffmpeg/                    # ffmpeg.exe / 프로그램 폴더
+      ├─ ffmpeg/                    # ffmpeg.exe / 프로그램 폴더
+      └─ RawDat/                    # Backup .ini (optional) / 원본 설정 파일 (선택)
 ```
 
 ---
 
 ## 🛡️ Security & Anti-virus Info
 
-### [✅ VirusTotal Analysis Report](https://www.virustotal.com/gui/file/07a741d0e2eb6e1da2a76ec8bd24f4c74a2b8880d61c81408a94079c87199dfe?nocache=1)
+### [✅ VirusTotal Analysis Report](https://www.virustotal.com/gui/file/bb22606b4500586a756d5ee5d485bcd41ec6b290b13d9633e9463dd03ddc3168?nocache=1)
 
 | Status             | Details                                                                        |
 |:------------------ |:------------------------------------------------------------------------------ |
@@ -171,7 +181,7 @@ MIIIMESnapshotCreator/
 > This program was created with AutoIt. Some antivirus programs may incorrectly detect it as a virus.  
 > 본 프로그램은 AutoIt으로 제작되었습니다. 일부 백신이 바이러스로 오진할 수 있습니다.
 
-**File Checksum (SHA-256):** `07a741d0e2eb6e1da2a76ec8bd24f4c74a2b8880d61c81408a94079c87199dfe`  
+**File Checksum (SHA-256):** `bb22606b4500586a756d5ee5d485bcd41ec6b290b13d9633e9463dd03ddc3168`  
 **Archive Password (False-positive prevention) :** `miiime.com`  
 
 ---
@@ -191,7 +201,7 @@ This is a **private project**. No technical support is provided.
 **Developer** : MIIIME  
 **Website** : https://www.miiime.com  
 **GitHub** : [@miiimeworks](https://github.com/miiimeworks)  
-**Last Update** : 2026-12-20   
+**Last Update** : 2026-12-21   
 
 <br>
 <img width="64" height="64" alt="002" src="https://github.com/miiimeworks/M4T/blob/main/4bit_Brutal/Logo/Neon/4b_Mium_64_0_G.png?raw=true">  
