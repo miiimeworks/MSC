@@ -163,7 +163,7 @@ MIIIMESnapshotCreator/
   ├─ MIIIMESnapshotCreator.log      # Runtime log / 로그 파일 (LogLevel 1~4 일 때 생성)
   └─ App/
       ├─ ffmpeg/                    # ffmpeg.exe / 프로그램 폴더
-      └─ RawDat/                    # Backup .ini (optional) / 원본 설정 파일 (선택)
+      └─ RawDat/                    # Backup.ini (optional) / 원본 설정 파일 (선택)
 ```
 
 ---
