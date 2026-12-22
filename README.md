@@ -54,15 +54,17 @@ Suitable for short video clips of 10 seconds or less (10 seconds or less).
 
 ---
 
-## Usage
+## How to Use
 
 1. Drag movie files into the window, or click **[Add Files]**.  
 2. Click **[Settings]** to change options. (Disabled while processing)  
 3. The sheet is saved next to the movie as `name + OutputSuffix`, or in `SavePath` if set.  
 
-> 1. 동영상 파일을 창으로 드래그하거나 **[Add Files]**를 클릭.  
-> 2. 옵션 변경은 **[Settings]**를 클릭. (처리 중에는 비활성)  
-> 3. 시트는 동영상과 같은 위치에 `이름 + OutputSuffix`로 저장. `SavePath`가 있으면 그 폴더에 저장.
+**[사용법]**
+
+1. 동영상 파일을 창으로 드래그하거나 **[Add Files]**를 클릭.  
+2. 옵션 변경은 **[Settings]**를 클릭. (처리 중에는 비활성)  
+3. 시트는 동영상과 같은 위치에 `이름 + OutputSuffix`로 저장. `SavePath`가 있으면 그 폴더에 저장.
 
 ### Command-line arguments
 
@@ -98,7 +100,9 @@ Place the optional `.ini` in the same directory as the executable. If it is miss
 If it is missing and `App/RawDat/MIIIMESnapshotCreator.ini` exists, that file is copied and used.  
 `.ini` 가 없고 `App/RawDat/` 에 같은 이름의 파일이 있으면 복사해서 사용.
 
-### Setup
+---
+
+## Setup
 
 - Download **[ffmpeg]** and place `ffmpeg.exe` in the `App/ffmpeg/` path. (`ffprobe` is not needed)  
 - [ffmpeg]를 다운받아 `ffmpeg.exe`를 `App/ffmpeg/` 경로에 배치. (`ffprobe` 불필요)
